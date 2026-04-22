@@ -13,6 +13,8 @@
             --accent-color: #b58900;
             --font-main: 'Georgia', serif;
             --transition-speed: 0.8s;
+            --neon-cyan: #00ffff;
+            --neon-magenta: #ff00ff;
         }
         body {
             margin: 0;
@@ -21,6 +23,7 @@
             font-family: var(--font-main);
             transition: background-color var(--transition-speed) ease, color var(--transition-speed) ease;
             overflow-x: hidden;
+            transform: translateZ(0);
         }
         .era-section {
             min-height: 100vh;
@@ -30,6 +33,7 @@
             justify-content: center;
             padding: 50px 20px;
             position: relative;
+            will-change: transform, opacity;
         }
         .module {
             max-width: 800px;
@@ -39,12 +43,21 @@
             background: white;
             box-shadow: 0 10px 30px rgba(0,0,0,0.1);
             opacity: 0;
-            transform: translateY(30px);
+            transform: translateY(30px) translateZ(0);
             transition: opacity 0.8s ease, transform 0.8s ease;
+            will-change: transform, opacity;
         }
         .era-section.active .module {
             opacity: 1;
-            transform: translateY(0) rotate(var(--module-rotate, 0deg));
+            transform: translateY(0) rotate(var(--module-rotate, 0deg)) translateZ(0);
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-2px) rotate(-0.5deg); }
+            75% { transform: translateX(2px) rotate(0.5deg); }
+        }
+        .shake-active {
+            animation: shake 0.1s infinite;
         }
         /* Era 1 Styles */
         [data-active-era="analog"] {
@@ -206,18 +219,60 @@
         .nav-waveguide {
             position: fixed;
             right: 20px; top: 10%; height: 80%;
-            width: 2px;
-            background: rgba(255, 255, 255, 0.1);
+            width: 3px;
+            background: linear-gradient(to bottom, transparent, var(--neon-cyan), var(--neon-magenta), transparent);
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
             z-index: 100;
+        }
+        .nav-gate {
+            position: absolute;
+            width: 8px; height: 8px;
+            left: -3px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #fff;
+            transform: translateY(-50%);
         }
         .nav-pulse {
             position: absolute;
-            width: 6px; height: 30px;
-            left: -2px;
-            background: #00ffff;
-            filter: blur(2px);
-            transition: top 0.3s ease-out;
+            width: 10px; height: 40px;
+            left: -4px;
+            background: linear-gradient(to bottom, transparent, var(--neon-cyan), transparent);
+            filter: blur(1px);
+            transition: top 0.1s linear;
             transform: translateY(-50%);
+            box-shadow: 0 0 15px var(--neon-cyan);
+            z-index: 101;
+        }
+        .transistor-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 120px;
+            margin-top: 20px;
+        }
+        .transistor-graphic {
+            width: 60px;
+            height: 60px;
+            background: #00aaff;
+            position: relative;
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+        .transistor-graphic::before {
+            content: '';
+            position: absolute;
+            top: -10px; left: 50%;
+            width: 2px; height: 10px;
+            background: #00aaff;
+            transform: translateX(-50%);
+        }
+        .transistor-graphic::after {
+            content: '';
+            position: absolute;
+            bottom: -10px; left: 50%;
+            width: 2px; height: 10px;
+            background: #00aaff;
+            transform: translateX(-50%);
         }
     </style>
 </head>
@@ -238,7 +293,10 @@
             <div class="interactive-slider">
                 <label>Transistor Node: <span id="node-val">180</span>nm</label>
                 <input type="range" min="10" max="180" value="180" id="leakage-slider" aria-label="Transistor Node Slider">
-                <div id="thermal-alert" style="color: #ff4444; display: none;" aria-live="assertive">CRITICAL LEAKAGE DETECTED</div>
+                <div class="transistor-container">
+                    <div class="transistor-graphic" id="transistor-icon"></div>
+                </div>
+                <div id="thermal-alert" style="color: #ff4444; display: none; text-align: center; font-weight: bold; margin-top: 10px;" aria-live="assertive">CRITICAL LEAKAGE DETECTED</div>
             </div>
         </div>
     </div>
@@ -267,7 +325,12 @@
 
     <!-- Navigation & HUD -->
     <div class="nav-waveguide" aria-hidden="true">
+        <div class="nav-gate" style="top: 0%"></div>
+        <div class="nav-gate" style="top: 33%"></div>
+        <div class="nav-gate" style="top: 66%"></div>
+        <div class="nav-gate" style="top: 100%"></div>
         <div class="nav-pulse" id="nav-pulse"></div>
+        <div class="nav-pulse" id="nav-pulse-trail" style="opacity: 0.5; height: 20px; box-shadow: 0 0 10px var(--neon-magenta); background: linear-gradient(to bottom, transparent, var(--neon-magenta), transparent); transition: top 0.4s ease-out;"></div>
     </div>
 
     <div id="hud-toggle" aria-label="Toggle Technical HUD" style="position: fixed; left: 20px; bottom: 20px; z-index: 1000; cursor: pointer; background: rgba(255,255,255,0.1); padding: 10px; clip-path: circle(50%); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.2); box-shadow: 0 0 15px rgba(0,255,255,0.2); transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">👁️</div>
@@ -296,16 +359,29 @@
         sections.forEach(s => observer.observe(s));
 
         // Leakage Slider Logic
-        document.getElementById('leakage-slider').oninput = function() {
+        const leakageSlider = document.getElementById('leakage-slider');
+        const transistorIcon = document.getElementById('transistor-icon');
+        const era2Module = document.querySelector('.era-2-module');
+
+        leakageSlider.oninput = function() {
             const val = parseInt(this.value);
             document.getElementById('node-val').innerText = val;
+            
+            // Shrink transistor graphic
+            const scale = 0.2 + (val / 180) * 0.8;
+            transistorIcon.style.transform = `scale(${scale})`;
+
             if (val < 90) {
                 const heat = (90 - val) * 2;
                 document.body.style.setProperty('--era-2-heat', `rgb(${Math.min(255, 50 + heat)}, 51, 102)`);
                 document.getElementById('thermal-alert').style.display = 'block';
+                era2Module.classList.add('shake-active');
+                transistorIcon.style.backgroundColor = '#ff4444';
             } else {
                 document.body.style.removeProperty('--era-2-heat');
                 document.getElementById('thermal-alert').style.display = 'none';
+                era2Module.classList.remove('shake-active');
+                transistorIcon.style.backgroundColor = '#00aaff';
             }
         }
 
@@ -332,12 +408,14 @@
 
         // Navigation Pulse Scroll Logic
         const navPulse = document.getElementById('nav-pulse');
+        const navPulseTrail = document.getElementById('nav-pulse-trail');
         const updateNavPulse = () => {
             const scrollPercent = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
             if (navPulse) {
-                // Waveguide is 80% height, pulse is 30px high.
-                // We just let it move 0-100% of the parent waveguide container.
                 navPulse.style.top = `${scrollPercent}%`;
+            }
+            if (navPulseTrail) {
+                navPulseTrail.style.top = `${scrollPercent}%`;
             }
         };
         window.addEventListener('scroll', updateNavPulse);
