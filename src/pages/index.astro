@@ -3,12 +3,12 @@ import Layout from '../layouts/Layout.astro';
 import GlassModule from '../components/GlassModule.astro';
 import ArtifactStage from '../components/ArtifactStage.jsx';
 import WaveguideNav from '../components/WaveguideNav.jsx';
-import NarrativeOS from '../components/NarrativeOS.jsx';
+import WaveguideHud from '../components/WaveguideHud.jsx';
 ---
 
 <Layout title="The Photonic Pivot">
   <WaveguideNav client:load />
-  <NarrativeOS client:load />
+  <WaveguideHud client:load />
 
   <main class="relative h-screen overflow-y-auto snap-y snap-mandatory scroll-smooth">
     <section class="h-screen flex items-center justify-center snap-start">

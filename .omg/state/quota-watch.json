@@ -1,0 +1,19 @@
+{
+  "turn_count": 6,
+  "last_session_id": "a7aa34b3-44f9-4a60-8bfb-d339ee97952c",
+  "last_event_key": "a7aa34b3-44f9-4a60-8bfb-d339ee97952c:transcript:e2cb6ac78158ee3a5b411dd99bcf438d24296ea3aaac0b5712f4a75ff7c88b3d",
+  "last_transcript_hash": "e2cb6ac78158ee3a5b411dd99bcf438d24296ea3aaac0b5712f4a75ff7c88b3d",
+  "last_model": "gemini-3-flash-preview",
+  "last_provider": "gemini",
+  "last_turn_total_tokens": 102516,
+  "last_session_total_tokens": 5231237,
+  "session_totals_by_model": {
+    "gemini-3-flash-preview": 5231237
+  },
+  "session_totals_by_provider": {
+    "gemini": 5231237
+  },
+  "cwd_mode": "parent-leaf",
+  "last_cwd_label": "git/thermal_ceiling",
+  "updated_at": "2026-04-22T21:58:17.283Z"
+}
