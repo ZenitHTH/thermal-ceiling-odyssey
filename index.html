@@ -45,17 +45,65 @@
         }
         .era-1-module {
             background: #fff9e6;
-            clip-path: polygon(2% 0%, 98% 2%, 100% 95%, 95% 100%, 5% 98%, 0% 95%, 3% 50%);
-            border: 1px solid rgba(0,0,0,0.05);
-            background-image: radial-gradient(#dcdcdc 1px, transparent 1px);
-            background-size: 20px 20px;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(210, 180, 140, 0.1) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(210, 180, 140, 0.1) 0%, transparent 40%),
+                linear-gradient(135deg, #fff9e6 0%, #f3e5ab 100%);
+            clip-path: polygon(
+                0% 2%, 10% 1%, 25% 3%, 40% 1%, 60% 3%, 80% 1%, 100% 2%, 
+                98% 25%, 100% 50%, 97% 75%, 100% 100%, 
+                80% 98%, 60% 100%, 40% 98%, 20% 100%, 0% 98%, 
+                2% 75%, 0% 50%, 3% 25%
+            );
+            border: none;
+            box-shadow: 2px 5px 15px rgba(0,0,0,0.08);
+            transform: rotate(-0.5deg);
+            position: relative;
+        }
+        .era-1-module::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: 
+                linear-gradient(90deg, transparent 49px, rgba(255, 0, 0, 0.05) 50px, rgba(255, 0, 0, 0.05) 51px, transparent 52px),
+                repeating-linear-gradient(
+                    0deg,
+                    transparent,
+                    transparent 31px,
+                    rgba(92, 75, 55, 0.05) 32px
+                );
+            pointer-events: none;
+            z-index: 0;
         }
         .era-1-module::after {
             content: '';
             position: absolute;
             top: 0; left: 0; right: 0; bottom: 0;
-            box-shadow: inset 0 0 50px rgba(0,0,0,0.05);
+            box-shadow: inset 0 0 80px rgba(139, 69, 19, 0.05);
             pointer-events: none;
+            border: 1px solid rgba(139, 69, 19, 0.05);
+            z-index: 2;
+        }
+        .era-1-module > * {
+            position: relative;
+            z-index: 1;
+        }
+        /* Era 2 Styles */
+        [data-active-era="scaling"] {
+            --bg-color: #003366;
+            --text-color: #e0f0ff;
+            --font-main: 'Courier New', monospace;
+        }
+        .era-2-module {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid #00aaff;
+            clip-path: polygon(10% 0, 90% 0, 100% 10%, 100% 90%, 90% 100%, 10% 100%, 0 90%, 0 10%);
+            backdrop-filter: blur(5px);
+        }
+        .pcb-trace {
+            position: absolute;
+            background: #00aaff;
+            height: 2px; width: 50px;
         }
     </style>
 </head>
@@ -66,6 +114,17 @@
             <p>In the mid-20th century, computers like ENIAC were mechanical giants. While they generated heat, they didn't face a "Density Wall." Heat dissipation was secondary to reliability.</p>
             <div style="border-top: 1px dashed #5c4b37; margin: 20px 0; opacity: 0.3;"></div>
             <small>Technical Artifact: ENIAC Logic Plate #042</small>
+        </div>
+    </div>
+    <div id="era-2" class="era-section" data-era="scaling">
+        <div class="module era-2-module">
+            <h1>2. The Scaling Goldilocks</h1>
+            <p>Dennard Scaling allowed doubling transistor density without increasing power density. But at 90nm, the wall appeared.</p>
+            <div class="interactive-slider">
+                <label>Transistor Node: <span id="node-val">180</span>nm</label>
+                <input type="range" min="10" max="180" value="180" id="leakage-slider">
+                <div id="thermal-alert" style="color: #ff4444; display: none;">CRITICAL LEAKAGE DETECTED</div>
+            </div>
         </div>
     </div>
     <script>
@@ -79,6 +138,18 @@
             });
         }, { threshold: 0.5 });
         sections.forEach(s => observer.observe(s));
+
+        // Leakage Slider Logic
+        document.getElementById('leakage-slider').oninput = function() {
+            const val = this.value;
+            document.getElementById('node-val').innerText = val;
+            if (val < 90) {
+                document.getElementById('thermal-alert').style.display = 'block';
+                document.body.style.backgroundColor = `rgb(${255 - val}, 51, 102)`;
+            } else {
+                document.getElementById('thermal-alert').style.display = 'none';
+            }
+        }
     </script>
 </body>
 </html>
