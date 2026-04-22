@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Photonic Pivot: A Timeline Odyssey</title>
+    <style>
+        :root {
+            --bg-color: #fdf6e3;
+            --text-color: #5c4b37;
+            --accent-color: #b58900;
+            --font-main: 'Georgia', serif;
+            --transition-speed: 0.8s;
+        }
+        body {
+            margin: 0;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--font-main);
+            transition: background-color var(--transition-speed) ease, color var(--transition-speed) ease;
+            overflow-x: hidden;
+        }
+        .era-section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 50px 20px;
+            position: relative;
+        }
+        .module {
+            max-width: 800px;
+            padding: 40px;
+            margin: 20px;
+            position: relative;
+            background: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <div id="era-1" class="era-section active" data-era="analog">
+        <div class="module era-1-module">
+            <h1>The Analog Roots</h1>
+            <p>The first era of computing was defined by macroscopic components such as vacuum tubes...</p>
+        </div>
+    </div>
+    <script>
+        // Basic scrollytelling setup
+        const sections = document.querySelectorAll('.era-section');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    document.body.setAttribute('data-active-era', entry.target.getAttribute('data-era'));
+                }
+            });
+        }, { threshold: 0.5 });
+        sections.forEach(s => observer.observe(s));
+    </script>
+</body>
+</html>
