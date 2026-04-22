@@ -1,10 +1,51 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import EraSection from '../components/EraSection.astro';
+import ArtifactStage from '../components/ArtifactStage.jsx';
+import WaveguideNav from '../components/WaveguideNav.jsx';
+import NarrativeOS from '../components/NarrativeOS.jsx';
 ---
+
 <Layout title="The Photonic Pivot">
+  <WaveguideNav client:load />
+  <NarrativeOS client:load />
+
   <main class="relative">
     <section class="h-screen flex items-center justify-center">
       <h1 class="text-6xl font-serif">The Photonic Pivot</h1>
     </section>
+
+    <EraSection 
+      id="era-1" 
+      era="analog" 
+      title="The Analog Roots"
+      clipPath="polygon(2% 0%, 98% 2%, 100% 95%, 95% 100%, 5% 98%, 0% 95%)"
+      themeClass="bg-[#fdf6e3]"
+    >
+      <h1 class="text-4xl font-serif mb-6">1. The Analog Roots</h1>
+      <p>Computing was macroscopic. Vacuum tubes generated heat, but were spaced for reliability.</p>
+      <ArtifactStage client:visible slot="artifact">
+        <div class="w-32 h-64 bg-orange-200/20 rounded-t-full border-4 border-orange-500/50 relative glow">
+          <div class="absolute bottom-4 left-1/2 -translate-x-1/2 w-4 h-24 bg-orange-600 blur-sm animate-pulse" />
+        </div>
+      </ArtifactStage>
+    </EraSection>
+
+    <EraSection 
+      id="era-2" 
+      era="scaling" 
+      title="Moore's Law"
+      clipPath="polygon(10% 0, 90% 0, 100% 10%, 100% 90%, 90% 100%, 10% 100%, 0 90%, 0 10%)"
+      themeClass="bg-[#003366] text-blue-100"
+    >
+      <h1 class="text-4xl font-mono mb-6">2. Scaling Goldilocks</h1>
+      <p>Dennard Scaling broke at 90nm. Transistors began to leak electricity.</p>
+    </EraSection>
   </main>
 </Layout>
+
+<style>
+  .glow {
+    box-shadow: 0 0 40px rgba(255, 165, 0, 0.3);
+  }
+</style>
