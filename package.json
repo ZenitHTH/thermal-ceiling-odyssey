@@ -6,7 +6,7 @@
     "dev": "astro dev",
     "start": "astro dev",
     "build": "astro build && npm run postbuild",
-    "postbuild": "sed -i 's|=\"/_astro/|=\"./_astro/|g' dist/*.html",
+    "postbuild": "sed -i 's|\"/_astro/|\"./_astro/|g' dist/*.html",
     "preview": "astro preview"
   },
   "dependencies": {
