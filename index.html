@@ -127,19 +127,70 @@
         [data-active-era="thermal"] {
             --bg-color: #1a1a1a;
             --text-color: #ffcc00;
+            --font-main: Impact, 'Arial Black', sans-serif;
         }
         .era-3-module {
-            background: rgba(40, 40, 40, 0.9);
+            background: rgba(30, 30, 30, 0.95);
             border: 1px solid #ff4400;
-            clip-path: polygon(0% 15%, 15% 0%, 85% 5%, 100% 20%, 95% 85%, 80% 100%, 10% 95%, 0% 80%);
-            box-shadow: 0 0 20px rgba(255, 68, 0, 0.4);
+            clip-path: polygon(
+                5% 10%, 15% 3%, 30% 12%, 45% 0%, 60% 15%, 75% 5%, 90% 18%, 100% 10%, 
+                95% 35%, 100% 55%, 92% 75%, 100% 90%, 85% 100%, 65% 92%, 50% 100%, 
+                35% 88%, 15% 100%, 0% 85%, 8% 60%, 0% 40%, 10% 25%
+            );
+            box-shadow: 0 0 40px rgba(255, 68, 0, 0.5);
+            position: relative;
+            z-index: 1;
+        }
+        .era-3-module::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(45deg, transparent 45%, rgba(255,68,0,0.1) 50%, transparent 55%);
+            background-size: 200% 200%;
+            animation: fracture-shimmer 4s infinite linear;
+            pointer-events: none;
+        }
+        @keyframes fracture-shimmer {
+            0% { background-position: -100% -100%; }
+            100% { background-position: 100% 100%; }
+        }
+        @keyframes heat-flicker {
+            0%, 100% { opacity: 0.5; transform: translate(-50%, -50%) scale(1.0) translateY(0); }
+            50% { opacity: 0.9; transform: translate(-50%, -50%) scale(1.2) translateY(-20px); }
         }
         .heat-haze {
             position: absolute;
+            top: 50%;
+            left: 50%;
             width: 100%; height: 100%;
-            filter: blur(10px);
-            background: radial-gradient(circle, rgba(255,68,0,0.1) 0%, transparent 70%);
+            filter: blur(40px);
+            background: radial-gradient(circle, rgba(255,68,0,0.4) 0%, rgba(255,30,0,0.2) 40%, transparent 70%);
             pointer-events: none;
+            animation: heat-flicker 3s infinite ease-in-out;
+            z-index: 0;
+        }
+        /* Era 4 Styles */
+        [data-active-era="photonic"] {
+            --bg-color: #050510;
+            --text-color: #ffffff;
+        }
+        .era-4-module {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            clip-path: polygon(0 20%, 20% 0, 100% 0, 100% 80%, 80% 100%, 0 100%);
+            box-shadow: 0 0 40px rgba(0, 255, 255, 0.1);
+            position: relative;
+        }
+        .waveguide-glow {
+            position: absolute;
+            top: -2px; left: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #00ffff, transparent);
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { opacity: 0.3; } 50% { opacity: 1; } 100% { opacity: 0.3; }
         }
     </style>
 </head>
@@ -169,6 +220,18 @@
             <h1>3. The Thermal Ceiling</h1>
             <p>We've reached the limit of air and liquid. High-density AI clusters now consume millions of gallons of water per day. Brute-force silicon is hitting the 1000W Spatial Ceiling.</p>
             <p><strong>Quantum Tunneling:</strong> At 1nm, electrons begin to "phase" through barriers, creating heat without work.</p>
+        </div>
+    </div>
+    <div id="era-4" class="era-section" data-era="photonic">
+        <div class="module era-4-module">
+            <div class="waveguide-glow"></div>
+            <h1>4. The Photonic Pivot</h1>
+            <p>Silicon Photonics replaces electrons with light. Near-zero heat, speed-of-light I/O, and massive parallelism via color multiplexing.</p>
+            <ul>
+                <li>Co-Packaged Optics (CPO)</li>
+                <li>Energy Efficiency: 1000x gain</li>
+                <li>The end of the Heat Wall</li>
+            </ul>
         </div>
     </div>
     <script>
