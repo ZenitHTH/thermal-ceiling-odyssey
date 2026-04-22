@@ -90,7 +90,7 @@
         }
         /* Era 2 Styles */
         [data-active-era="scaling"] {
-            --bg-color: #003366;
+            --bg-color: var(--era-2-heat, #003366);
             --text-color: #e0f0ff;
             --font-main: 'Courier New', monospace;
         }
@@ -99,11 +99,47 @@
             border: 2px solid #00aaff;
             clip-path: polygon(10% 0, 90% 0, 100% 10%, 100% 90%, 90% 100%, 10% 100%, 0 90%, 0 10%);
             backdrop-filter: blur(5px);
+            position: relative;
+            overflow: hidden;
         }
-        .pcb-trace {
+        /* Decorative PCB Traces */
+        .era-2-module::before {
+            content: '';
             position: absolute;
-            background: #00aaff;
-            height: 2px; width: 50px;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: 
+                linear-gradient(90deg, rgba(0, 170, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(0deg, rgba(0, 170, 255, 0.05) 1px, transparent 1px);
+            background-size: 20px 20px;
+            pointer-events: none;
+            z-index: -1;
+        }
+        .era-2-module::after {
+            content: '';
+            position: absolute;
+            top: 40%; left: -10%; width: 120%; height: 1px;
+            background: rgba(0, 170, 255, 0.2);
+            transform: rotate(-3deg);
+            box-shadow: 0 20px 0 rgba(0, 170, 255, 0.1), 0 -20px 0 rgba(0, 170, 255, 0.1);
+            pointer-events: none;
+        }
+        /* Era 3 Styles */
+        [data-active-era="thermal"] {
+            --bg-color: #1a1a1a;
+            --text-color: #ffcc00;
+        }
+        .era-3-module {
+            background: rgba(40, 40, 40, 0.9);
+            border: 1px solid #ff4400;
+            clip-path: polygon(0% 15%, 15% 0%, 85% 5%, 100% 20%, 95% 85%, 80% 100%, 10% 95%, 0% 80%);
+            box-shadow: 0 0 20px rgba(255, 68, 0, 0.4);
+        }
+        .heat-haze {
+            position: absolute;
+            width: 100%; height: 100%;
+            filter: blur(10px);
+            background: radial-gradient(circle, rgba(255,68,0,0.1) 0%, transparent 70%);
+            pointer-events: none;
         }
     </style>
 </head>
@@ -127,6 +163,14 @@
             </div>
         </div>
     </div>
+    <div id="era-3" class="era-section" data-era="thermal">
+        <div class="heat-haze"></div>
+        <div class="module era-3-module">
+            <h1>3. The Thermal Ceiling</h1>
+            <p>We've reached the limit of air and liquid. High-density AI clusters now consume millions of gallons of water per day. Brute-force silicon is hitting the 1000W Spatial Ceiling.</p>
+            <p><strong>Quantum Tunneling:</strong> At 1nm, electrons begin to "phase" through barriers, creating heat without work.</p>
+        </div>
+    </div>
     <script>
         // Basic scrollytelling setup
         const sections = document.querySelectorAll('.era-section');
@@ -141,12 +185,14 @@
 
         // Leakage Slider Logic
         document.getElementById('leakage-slider').oninput = function() {
-            const val = this.value;
+            const val = parseInt(this.value);
             document.getElementById('node-val').innerText = val;
             if (val < 90) {
+                const heat = (90 - val) * 2;
+                document.body.style.setProperty('--era-2-heat', `rgb(${Math.min(255, 50 + heat)}, 51, 102)`);
                 document.getElementById('thermal-alert').style.display = 'block';
-                document.body.style.backgroundColor = `rgb(${255 - val}, 51, 102)`;
             } else {
+                document.body.style.removeProperty('--era-2-heat');
                 document.getElementById('thermal-alert').style.display = 'none';
             }
         }
