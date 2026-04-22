@@ -3,6 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="An interactive scrollytelling odyssey exploring the history of computing heat, from vacuum tubes to the Photonic Pivot.">
+    <meta name="keywords" content="Silicon Photonics, Thermal Ceiling, Computing History, Scrollytelling, Tech Evolution">
     <title>The Photonic Pivot: A Timeline Odyssey</title>
     <style>
         :root {
@@ -36,6 +38,13 @@
             position: relative;
             background: white;
             box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .era-section.active .module {
+            opacity: 1;
+            transform: translateY(0) rotate(var(--module-rotate, 0deg));
         }
         /* Era 1 Styles */
         [data-active-era="analog"] {
@@ -44,6 +53,7 @@
             --font-main: 'Georgia', serif;
         }
         .era-1-module {
+            --module-rotate: -0.5deg;
             background: #fff9e6;
             background-image: 
                 radial-gradient(circle at 20% 30%, rgba(210, 180, 140, 0.1) 0%, transparent 40%),
@@ -57,7 +67,6 @@
             );
             border: none;
             box-shadow: 2px 5px 15px rgba(0,0,0,0.08);
-            transform: rotate(-0.5deg);
             position: relative;
         }
         .era-1-module::before {
@@ -207,41 +216,43 @@
             left: -2px;
             background: #00ffff;
             filter: blur(2px);
-            transition: top 0.1s linear;
+            transition: top 0.3s ease-out;
+            transform: translateY(-50%);
         }
     </style>
 </head>
-<body>
-    <div id="era-1" class="era-section active" data-era="analog">
-        <div class="module era-1-module">
-            <h1>1. The Cold Era: Vacuum Tubes</h1>
-            <p>In the mid-20th century, computers like ENIAC were mechanical giants. While they generated heat, they didn't face a "Density Wall." Heat dissipation was secondary to reliability.</p>
-            <div style="border-top: 1px dashed #5c4b37; margin: 20px 0; opacity: 0.3;"></div>
-            <small>Technical Artifact: ENIAC Logic Plate #042</small>
+<body data-active-era="analog">
+    <main role="main">
+        <div id="era-1" class="era-section active" data-era="analog" role="region" aria-label="Era 1: Analog Roots">
+            <div class="module era-1-module" role="article" aria-label="The Cold Era: Vacuum Tubes Details">
+                <h1>1. The Cold Era: Vacuum Tubes</h1>
+                <p>In the mid-20th century, computers like ENIAC were mechanical giants. While they generated heat, they didn't face a "Density Wall." Heat dissipation was secondary to reliability.</p>
+                <div style="border-top: 1px dashed #5c4b37; margin: 20px 0; opacity: 0.3;"></div>
+                <small>Technical Artifact: ENIAC Logic Plate #042</small>
+            </div>
         </div>
-    </div>
-    <div id="era-2" class="era-section" data-era="scaling">
-        <div class="module era-2-module">
+    <div id="era-2" class="era-section" data-era="scaling" role="region" aria-label="Era 2: Scaling Goldilocks">
+        <div class="module era-2-module" role="article" aria-label="Dennard Scaling Details">
             <h1>2. The Scaling Goldilocks</h1>
             <p>Dennard Scaling allowed doubling transistor density without increasing power density. But at 90nm, the wall appeared.</p>
             <div class="interactive-slider">
                 <label>Transistor Node: <span id="node-val">180</span>nm</label>
-                <input type="range" min="10" max="180" value="180" id="leakage-slider">
-                <div id="thermal-alert" style="color: #ff4444; display: none;">CRITICAL LEAKAGE DETECTED</div>
+                <input type="range" min="10" max="180" value="180" id="leakage-slider" aria-label="Transistor Node Slider">
+                <div id="thermal-alert" style="color: #ff4444; display: none;" aria-live="assertive">CRITICAL LEAKAGE DETECTED</div>
             </div>
         </div>
     </div>
-    <div id="era-3" class="era-section" data-era="thermal">
-        <div class="heat-haze"></div>
-        <div class="module era-3-module">
+    <div id="era-3" class="era-section" data-era="thermal" role="region" aria-label="Era 3: The Thermal Ceiling">
+        <div class="heat-haze" aria-hidden="true"></div>
+        <div class="module era-3-module" role="article" aria-label="Thermal Limit Details">
             <h1>3. The Thermal Ceiling</h1>
             <p>We've reached the limit of air and liquid. High-density AI clusters now consume millions of gallons of water per day. Brute-force silicon is hitting the 1000W Spatial Ceiling.</p>
             <p><strong>Quantum Tunneling:</strong> At 1nm, electrons begin to "phase" through barriers, creating heat without work.</p>
         </div>
     </div>
-    <div id="era-4" class="era-section" data-era="photonic">
-        <div class="module era-4-module">
-            <div class="waveguide-glow"></div>
+    <div id="era-4" class="era-section" data-era="photonic" role="region" aria-label="Era 4: The Photonic Pivot">
+        <div class="module era-4-module" role="article" aria-label="Photonic Future Details">
+            <div class="waveguide-glow" aria-hidden="true"></div>
             <h1>4. The Photonic Pivot</h1>
             <p>Silicon Photonics replaces electrons with light. Near-zero heat, speed-of-light I/O, and massive parallelism via color multiplexing.</p>
             <ul>
@@ -252,17 +263,18 @@
             <p>The evolution of computing has reached its final electronic chapter. The transition from air to water, and from calculation to AI-prediction, were merely temporary "band-aids" for a fundamental physical problem: electricity is too hot for the sub-atomic era. The "Light Circuit" is not just an improvement; it is a necessity for the survival of the digital age.</p>
         </div>
     </div>
+    </main>
 
     <!-- Navigation & HUD -->
-    <div class="nav-waveguide">
+    <div class="nav-waveguide" aria-hidden="true">
         <div class="nav-pulse" id="nav-pulse"></div>
     </div>
 
-    <div id="hud-toggle" style="position: fixed; left: 20px; bottom: 20px; z-index: 1000; cursor: pointer; background: rgba(255,255,255,0.1); padding: 10px; border-radius: 50%; backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.2); box-shadow: 0 0 15px rgba(0,255,255,0.2); transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">👁️</div>
+    <div id="hud-toggle" aria-label="Toggle Technical HUD" style="position: fixed; left: 20px; bottom: 20px; z-index: 1000; cursor: pointer; background: rgba(255,255,255,0.1); padding: 10px; clip-path: circle(50%); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.2); box-shadow: 0 0 15px rgba(0,255,255,0.2); transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">👁️</div>
     
-    <div id="x-ray-overlay" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 999; color: #00ffff; padding: 50px; font-family: monospace; backdrop-filter: blur(15px); overflow-y: auto;">
+    <div id="x-ray-overlay" role="dialog" aria-modal="true" aria-labelledby="hud-header" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 999; color: #00ffff; padding: 50px; font-family: monospace; backdrop-filter: blur(15px); overflow-y: auto;">
         <div style="max-width: 800px; margin: 0 auto; border: 1px solid #00ffff; padding: 40px; box-shadow: inset 0 0 30px rgba(0,255,255,0.1);">
-            <h2 style="border-bottom: 2px solid #00ffff; padding-bottom: 10px; text-transform: uppercase; letter-spacing: 4px;">X-RAY TECHNICAL DATA</h2>
+            <h2 id="hud-header" style="border-bottom: 2px solid #00ffff; padding-bottom: 10px; text-transform: uppercase; letter-spacing: 4px;">X-RAY TECHNICAL DATA</h2>
             <div id="x-ray-content" style="font-size: 1.2rem; line-height: 1.8; margin-top: 30px;"></div>
             <p style="margin-top: 50px; opacity: 0.6; border-top: 1px solid rgba(0,255,255,0.3); padding-top: 20px;">[System-Wide Analysis Complete]</p>
             <button onclick="document.getElementById('x-ray-overlay').style.display='none'" style="background: transparent; border: 1px solid #00ffff; color: #00ffff; padding: 10px 20px; cursor: pointer; margin-top: 20px; font-family: inherit;">CLOSE HUD</button>
@@ -275,6 +287,8 @@
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
+                    sections.forEach(s => s.classList.remove('active'));
+                    entry.target.classList.add('active');
                     document.body.setAttribute('data-active-era', entry.target.getAttribute('data-era'));
                 }
             });
