@@ -85,28 +85,41 @@ import NarrativeOS from '../components/NarrativeOS.jsx';
     </EraSection>
 
     <EraSection 
-      id="era-5" 
-      era="atomic" 
-      title="5. The Atomic Limit"
-      clipPath="polygon(5% 5%, 25% 0%, 50% 10%, 75% 0%, 100% 15%, 90% 40%, 100% 70%, 80% 95%, 50% 85%, 20% 100%, 0% 75%, 10% 45%, 0% 20%)"
-      themeClass="bg-[#0a0a0a] text-red-100"
+      id="era-6" 
+      era="photonic" 
+      title="6. The Photonic Future"
+      clipPath="polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)"
+      themeClass="bg-black/40 text-cyan-50"
     >
-      <h1 class="text-4xl font-mono mb-6">5. The 1nm Bound</h1>
-      <p>At the sub-atomic scale, Quantum Tunneling occurs. Electrons "phase" through barriers, creating heat without performing logic. Electronic circuits hit their terminal physical state.</p>
+      <h1 class="text-4xl font-serif mb-6">6. The Light Circuit</h1>
+      <p>The transition from Electrons to Photonic-Carriers is the only viable path. Near-zero heat, speed-of-light logic, and infinite bandwidth. Silicon Photonics bypasses Joule Heating entirely by moving data with lasers integrated directly onto the chip.</p>
       <ArtifactStage client:visible slot="artifact">
-        <div class="relative w-56 h-56 flex items-center justify-center">
-          <div class="absolute w-full h-full border-2 border-red-500/20 rounded-full animate-ping"></div>
-          <div class="z-10 bg-red-950 p-6 border-2 border-red-500 rounded-lg shadow-[0_0_20px_rgba(239,68,68,0.5)]">
-             <div class="w-32 h-20 bg-red-900/30 border border-red-500/50 relative overflow-hidden">
-                <div class="absolute w-2 h-2 bg-red-400 rounded-full blur-[2px] animate-bounce" style="left: 20%; top: 40%;"></div>
-                <div class="absolute w-2 h-2 bg-red-400 rounded-full blur-[2px] animate-bounce" style="left: 50%; top: 60%; animation-delay: 0.2s;"></div>
-                <div class="absolute w-2 h-2 bg-red-400 rounded-full blur-[2px] animate-bounce" style="left: 80%; top: 30%; animation-delay: 0.4s;"></div>
-             </div>
-             <div class="mt-2 text-center text-[8px] font-mono">GAAFET TUNNELING SCHEMATIC</div>
+        <div class="relative w-64 h-64 flex items-center justify-center">
+          <!-- The Prism -->
+          <div class="w-32 h-32 bg-white/10 backdrop-blur-3xl border border-white/20 rotate-45 relative overflow-hidden shadow-[0_0_50px_rgba(255,255,255,0.1)]">
+            <div class="absolute inset-0 bg-gradient-to-tr from-cyan-500/20 via-purple-500/20 to-pink-500/20 animate-pulse"></div>
           </div>
+          <!-- Light Rays (WDM Multiplexing) -->
+          <div class="absolute w-full h-1 bg-gradient-to-r from-white to-transparent left-0 shadow-[0_0_15px_#fff]"></div>
+          <div class="absolute w-full h-[2px] bg-cyan-400 rotate-[15deg] right-0 translate-x-1/2 shadow-[0_0_10px_#22d3ee]"></div>
+          <div class="absolute w-full h-[2px] bg-purple-400 rotate-[-15deg] right-0 translate-x-1/2 shadow-[0_0_10px_#c084fc]"></div>
+          <div class="absolute w-full h-[2px] bg-pink-400 rotate-0 right-0 translate-x-1/2 shadow-[0_0_10px_#f472b6]"></div>
+          <div class="absolute top-0 text-[10px] font-mono tracking-widest text-cyan-300">CPO OPTICAL ENGINE</div>
         </div>
       </ArtifactStage>
     </EraSection>
+
+    <footer class="min-h-[60vh] flex items-center justify-center p-12 bg-[#050505] text-white">
+      <div class="max-w-3xl text-center space-y-8">
+        <h2 class="text-3xl font-serif text-cyan-200">The Final Pivot</h2>
+        <p class="text-xl leading-relaxed font-light opacity-80">
+          The evolution of computing has reached its final electronic chapter. The transition from air to water, and from calculation to AI-prediction, were merely temporary "band-aids" for a fundamental physical problem: electricity is too hot for the sub-atomic era. The "Light Circuit" is not just an improvement; it is a necessity for the survival of the digital age.
+        </p>
+        <div class="pt-12 text-xs font-mono opacity-30">
+          [END OF AUDIT] // [ERA 6 COMPLETE] // [SYSTEM STABLE]
+        </div>
+      </div>
+    </footer>
   </main>
 </Layout>
 
