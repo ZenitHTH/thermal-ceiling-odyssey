@@ -18,8 +18,12 @@ export default {
         'flat-asbestos': '#7f8c8d',
       },
       boxShadow: {
-        'papercut': '4px 4px 0px rgba(0, 0, 0, 0.1)',
+        'papercut': '4px 4px 0px rgba(0, 0, 0, 0.2)',
         'papercut-hover': '6px 6px 0px rgba(0, 0, 0, 0.15)',
+      },
+      fontFamily: {
+        serif: ['Newsreader', 'serif'],
+        sans: ['Inter', 'sans-serif'],
       }
     },
   },
