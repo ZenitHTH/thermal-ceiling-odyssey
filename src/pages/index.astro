@@ -2,15 +2,11 @@
 import Layout from '../layouts/Layout.astro';
 import GlassModule from '../components/GlassModule.astro';
 import ArtifactStage from '../components/ArtifactStage.jsx';
-import WaveguideNav from '../components/WaveguideNav.jsx';
-import MarginaliaHud from '../components/MarginaliaHud.jsx';
+import MainScrollContainer from '../components/MainScrollContainer.jsx';
 ---
 
 <Layout title="The Photonic Pivot">
-  <WaveguideNav client:load />
-  <MarginaliaHud client:load />
-
-  <main class="relative h-screen overflow-y-auto snap-y snap-mandatory scroll-smooth">
+  <MainScrollContainer client:load>
     <section class="h-screen flex items-center justify-center snap-start">
       <h1 class="text-6xl font-serif">The Photonic Pivot</h1>
     </section>
@@ -114,7 +110,7 @@ import MarginaliaHud from '../components/MarginaliaHud.jsx';
         </div>
       </div>
     </footer>
-  </main>
+  </MainScrollContainer>
 </Layout>
 
 <style>

@@ -1,7 +1,7 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 
-export default function WaveguideNav() {
-  const { scrollYProgress } = useScroll();
+export default function WaveguideNav({ containerRef }) {
+  const { scrollYProgress } = useScroll({ container: containerRef });
   const height = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
 
   return (

@@ -10,10 +10,9 @@ const LOGS = [
   { threshold: 0.78, message: "PHOTONIC_PIVOT: ZERO_THERMAL_TRANSPORT" },
 ];
 
-export default function MarginaliaHud() {
-  const { scrollYProgress } = useScroll();
+export default function MarginaliaHud({ containerRef }) {
+  const { scrollYProgress } = useScroll({ container: containerRef });
   const [activeLogs, setActiveLogs] = useState(["[INITIALIZE_ARCHIVE_AUDIT]"]);
-  const scrollRef = useRef(null);
 
   useMotionValueEvent(scrollYProgress, "change", (latest) => {
     const newLogs = LOGS.filter(log => latest > log.threshold).map(log => log.message);
@@ -35,11 +34,22 @@ export default function MarginaliaHud() {
           {activeLogs.map((log, i) => (
             <motion.div 
               key={i}
-              initial={{ opacity: 0, x: -5 }}
-              animate={{ opacity: 1, x: 0 }}
               className="text-[9px] text-flat-midnight leading-tight"
             >
-              {`> ${log}`}
+              <span className="opacity-50 mr-1">{">"}</span>
+              {log.split("").map((char, charIdx) => (
+                <motion.span
+                  key={charIdx}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ 
+                    delay: charIdx * 0.02,
+                    duration: 0.1
+                  }}
+                >
+                  {char}
+                </motion.span>
+              ))}
             </motion.div>
           ))}
         </div>
