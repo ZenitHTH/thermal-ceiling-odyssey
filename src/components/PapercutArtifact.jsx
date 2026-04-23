@@ -12,11 +12,12 @@ export default function PapercutArtifact({ children }) {
     <motion.div 
       drag 
       dragConstraints={{ left: 0, right: 0, top: 0, bottom: 0 }}
+      dragTransition={{ power: 0.1, timeConstant: 200 }}
       whileHover={{ scale: 1.02 }}
       className="cursor-grab active:cursor-grabbing w-full h-full flex items-center justify-center relative group"
     >
       {/* Background shadow layer simulating a physical ghost layer */}
-      <div className="absolute inset-0 bg-black/5 rounded-lg blur-sm scale-95 group-active:scale-90 transition-transform" />
+      <div className="absolute inset-0 bg-black/5 rounded-lg scale-95 group-active:scale-90 transition-transform" />
       
       {/* The actual layered content area */}
       <div className="relative z-10 w-full h-full flex items-center justify-center">
@@ -34,8 +35,9 @@ export default function PapercutArtifact({ children }) {
  * @param {number} props.offset - The pixel offset for translation and z-index calculation.
  * @param {number} props.rotate - The rotation in degrees for the layer.
  * @param {string} props.className - Additional tailwind classes.
+ * @param {React.ReactNode} props.children - Optional content within the layer.
  */
-export function PaperLayer({ color, offset = 4, rotate = 0, className = "" }) {
+export function PaperLayer({ color, offset = 4, rotate = 0, className = "", children }) {
   return (
     <div 
       className={`absolute inset-0 shadow-papercut transition-transform ${className}`}
@@ -44,6 +46,8 @@ export function PaperLayer({ color, offset = 4, rotate = 0, className = "" }) {
         transform: `translate(${offset}px, ${offset}px) rotate(${rotate}deg)`,
         zIndex: -offset
       }}
-    />
+    >
+      {children}
+    </div>
   );
 }
