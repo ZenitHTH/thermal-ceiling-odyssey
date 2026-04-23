@@ -1,6 +1,4 @@
 ---
-import ParallaxCanvas from '../components/ParallaxCanvas.jsx';
-
 interface Props {
 	title: string;
 }
@@ -19,7 +17,6 @@ const { title } = Astro.props;
 	</head>
 	<body class="bg-eye-protect text-flat-midnight overflow-x-hidden selection:bg-accent/30">
 		<div class="fixed inset-0 pointer-events-none opacity-[0.05] bg-[url('https://www.transparenttextures.com/patterns/felt.png')] z-[9999]"></div>
-		<ParallaxCanvas client:load />
 		<slot />
 	</body>
 </html>
