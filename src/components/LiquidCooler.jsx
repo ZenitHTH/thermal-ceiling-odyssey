@@ -141,41 +141,43 @@ export default function LiquidCooler() {
 
       {/* 7. Dynamic Thermal Particles */}
       <div className="absolute inset-0 pointer-events-none z-10">
-        {/* Cold Flow (Pump -> CPU) */}
-        <motion.div
-          animate={{ 
-            x: [LEFT_X + 40, CENTER_X - 64], 
-            y: [300, 300],
-            opacity: [0, 1, 0] 
-          }}
-          transition={{ repeat: Infinity, duration: 1.5, ease: "linear" }}
-          className="absolute bg-[#38bdf8] rounded-full blur-[1px]"
-          style={{ width: 12, height: 12, left: -6, top: -6 }}
-        />
-        
-        {/* Hot Flow (CPU -> Radiator) */}
-        <motion.div
-          animate={{ 
-            x: [CENTER_X, CENTER_X], 
-            y: [220, 68],
-            opacity: [0, 1, 0] 
-          }}
-          transition={{ repeat: Infinity, duration: 1.2, ease: "linear" }}
-          className="absolute bg-[#f43f5e] rounded-full blur-[1px]"
-          style={{ width: 12, height: 12, left: -6, top: -6 }}
-        />
-
-        {/* Return Flow (Manifold -> Tank) */}
-        <motion.div
-          animate={{ 
-            x: [RIGHT_X - 40, LEFT_X + 40], 
-            y: [120, 120],
-            opacity: [0, 1, 0] 
-          }}
-          transition={{ repeat: Infinity, duration: 2, ease: "linear" }}
-          className="absolute bg-[#fbbf24] rounded-full blur-[1px]"
-          style={{ width: 12, height: 12, left: -6, top: -6 }}
-        />
+        {[
+          // 1. Tank -> Pump (Cold)
+          { x: [LEFT_X, LEFT_X], y: [240, 260], color: '#38bdf8', duration: 0.8 },
+          // 2. Pump -> CPU (Cold)
+          { x: [LEFT_X + 40, CENTER_X - 64], y: [300, 300], color: '#38bdf8', duration: 1.5 },
+          // 3. CPU -> Radiator (Hot)
+          { x: [CENTER_X, CENTER_X], y: [220, 68], color: '#f43f5e', duration: 1.2 },
+          // 4. Radiator -> Manifold (Cooled)
+          { x: [RIGHT_X, RIGHT_X], y: [68, 100], color: '#fbbf24', duration: 0.8 },
+          // 5. Manifold -> Tank (Return)
+          { x: [RIGHT_X - 40, LEFT_X + 40], y: [120, 120], color: '#fbbf24', duration: 2 }
+        ].map((segment, segIdx) => (
+          [...Array(3)].map((_, i) => (
+            <motion.div
+              key={`${segIdx}-${i}`}
+              animate={{ 
+                x: segment.x, 
+                y: segment.y,
+                opacity: [0, 1, 0] 
+              }}
+              transition={{ 
+                repeat: Infinity, 
+                duration: segment.duration, 
+                delay: (segment.duration / 3) * i,
+                ease: "linear" 
+              }}
+              className="absolute rounded-full blur-[1px]"
+              style={{ 
+                width: 12, 
+                height: 12, 
+                left: -6, 
+                top: -6,
+                backgroundColor: segment.color 
+              }}
+            />
+          ))
+        ))}
       </div>
     </div>
   );
