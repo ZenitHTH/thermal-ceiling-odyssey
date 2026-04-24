@@ -1,18 +1,4 @@
 import React from 'react';
-import { motion } from 'framer-motion';
-import { PaperLayer } from './PapercutArtifact';
-
-function Coupling({ x, y, rotate = 0 }) {
-  return (
-    <div
-      className="absolute z-30 flex items-center justify-center"
-      style={{ left: x - 16, top: y - 8, width: 32, height: 16, transform: `rotate(${rotate}deg)` }}
-    >
-      <div className="w-full h-full bg-flat-asbestos rounded-sm shadow-md border border-black/10" />
-      <div className="absolute w-full h-0.5 bg-white/10 top-1" />
-    </div>
-  );
-}
 
 export default function LiquidCooler() {
   const WIDTH = 576;
