@@ -11,16 +11,23 @@ import LiquidCooler from '../components/LiquidCooler.jsx';
 
 <Layout title="The Photonic Pivot">
   <MainScrollContainer client:load>
-    <section class="h-screen flex flex-col items-center justify-center snap-start px-8 text-center">
-      <h1 class="text-8xl md:text-9xl font-serif text-flat-midnight mb-6">The Photonic Pivot</h1>
-      <p class="text-flat-asbestos font-mono text-base md:text-lg tracking-[0.4em] uppercase">Tactile Archive // Audit 402</p>
+    <section class="h-screen flex flex-col items-center justify-center snap-start px-8 text-center relative">
+      <!-- Language Toggle Button -->
+      <div class="absolute top-8 right-8 z-50">
+        <button id="lang-toggle" class="px-4 py-2 border border-flat-midnight/20 rounded font-mono text-xs uppercase tracking-widest hover:bg-flat-midnight/5 transition-colors text-flat-midnight cursor-pointer bg-white">
+          EN / TH
+        </button>
+      </div>
+
+      <h1 data-i18n="title" class="text-8xl md:text-9xl font-serif text-flat-midnight mb-6">The Photonic Pivot</h1>
+      <p data-i18n="subtitle" class="text-flat-asbestos font-mono text-base md:text-lg tracking-[0.4em] uppercase">Tactile Archive // Audit 402</p>
       <div class="mt-16 animate-bounce opacity-20 text-4xl">↓</div>
     </section>
 
     <!-- Archive_01: Vacuum Tubes -->
-    <PaperCard id="vacuum" title="1. The Vacuum Furnace" era="Archive_01 // [1945-1955]" accentColor="#f39c12">
+    <PaperCard id="vacuum" titleKey="vacuum_title" eraKey="vacuum_era" title="1. The Vacuum Furnace" era="Archive_01 // [1945-1955]" accentColor="#f39c12">
       <div class="space-y-6">
-        <p>In the beginning, logic was incandescent. Machines like ENIAC used thousands of vacuum tubes that generated enough heat to warm a building. Cooling was a macro-scale challenge of massive spacing and specialized ventilation.</p>
+        <p data-i18n="vacuum_desc">In the beginning, logic was incandescent. Machines like ENIAC used thousands of vacuum tubes that generated enough heat to warm a building. Cooling was a macro-scale challenge of massive spacing and specialized ventilation.</p>
       </div>
       <PapercutArtifact slot="artifact" client:load>
         <div class="relative w-56 h-80">
@@ -41,9 +48,9 @@ import LiquidCooler from '../components/LiquidCooler.jsx';
     </PaperCard>
 
     <!-- Archive_02: Discrete Transistors & Wire-wrap -->
-    <PaperCard id="transistor" title="2. The Transistor Spark" era="Archive_02 // [1955-1965]" accentColor="#3498db">
+    <PaperCard id="transistor" titleKey="transistor_title" eraKey="transistor_era" title="2. The Transistor Spark" era="Archive_02 // [1955-1965]" accentColor="#3498db">
       <div class="space-y-6">
-        <p>The transistor promised a cooler future, but early computers were still room-sized giants. They used <strong>Wire-wrap</strong> backplanes—chaotic forests of physical copper wires connecting discrete components by hand.</p>
+        <p data-i18n="transistor_desc">The transistor promised a cooler future, but early computers were still room-sized giants. They used <strong>Wire-wrap</strong> backplanes—chaotic forests of physical copper wires connecting discrete components by hand.</p>
       </div>
       <PapercutArtifact slot="artifact" client:load>
         <div class="relative w-96 h-96">
@@ -68,9 +75,9 @@ import LiquidCooler from '../components/LiquidCooler.jsx';
     </PaperCard>
 
     <!-- Archive_03: Integrated Circuits -->
-    <PaperCard id="ic" title="3. The Pattern of Integration" era="Archive_03 // [1965-1975]" accentColor="#2ecc71">
+    <PaperCard id="ic" titleKey="ic_title" eraKey="ic_era" title="3. The Pattern of Integration" era="Archive_03 // [1965-1975]" accentColor="#2ecc71">
       <div class="space-y-6">
-        <p>Integration changed the visual language of computing. Hand-wrapped wires were replaced by etched copper grids on green PCBs. The <strong>Integrated Circuit (IC)</strong> allowed millions of functions to be organized into dense rows of DIP packages.</p>
+        <p data-i18n="ic_desc">Integration changed the visual language of computing. Hand-wrapped wires were replaced by etched copper grids on green PCBs. The <strong>Integrated Circuit (IC)</strong> allowed millions of functions to be organized into dense rows of DIP packages.</p>
       </div>
       <PapercutArtifact slot="artifact" client:load>
         <div class="relative w-80 h-80">
@@ -96,9 +103,9 @@ import LiquidCooler from '../components/LiquidCooler.jsx';
     </PaperCard>
 
     <!-- Archive_04: Personal Computers (Silent) -->
-    <PaperCard id="pc" title="4. The Silent Revolution" era="Archive_04 // [1975-1990]" accentColor="#3498db">
+    <PaperCard id="pc" titleKey="pc_title" eraKey="pc_era" title="4. The Silent Revolution" era="Archive_04 // [1975-1990]" accentColor="#3498db">
       <div class="space-y-6">
-        <p>The dawn of Personal Computing. Machines like the Apple II were so efficient they required no CPU heatsinks or fans. Silicon ran cool and silent, using only natural convection or a small case fan to dissipate the low 5W TDP of the 8088 and 6502.</p>
+        <p data-i18n="pc_desc">The dawn of Personal Computing. Machines like the Apple II were so efficient they required no CPU heatsinks or fans. Silicon ran cool and silent, using only natural convection or a small case fan to dissipate the low 5W TDP of the 8088 and 6502.</p>
       </div>
       <PapercutArtifact slot="artifact" client:load>
         <div class="relative w-96 h-64 flex flex-col items-center justify-center">
@@ -115,9 +122,9 @@ import LiquidCooler from '../components/LiquidCooler.jsx';
     </PaperCard>
 
     <!-- Archive_05: The Scaling Storm (Small Fans) -->
-    <PaperCard id="storm" title="5. The Scaling Storm" era="Archive_05 // [1990-2005]" accentColor="#f39c12">
+    <PaperCard id="storm" titleKey="storm_title" eraKey="storm_era" title="5. The Scaling Storm" era="Archive_05 // [1990-2005]" accentColor="#f39c12">
       <div class="space-y-6">
-        <p>Clock speeds exploded from 10MHz to 3GHz. Home PCs required a dedicated Active Cooler. Small, flat heatsinks with high-pitched 40mm fans were strapped directly to the silicon to prevent literal incineration.</p>
+        <p data-i18n="storm_desc">Clock speeds exploded from 10MHz to 3GHz. Home PCs required a dedicated Active Cooler. Small, flat heatsinks with high-pitched 40mm fans were strapped directly to the silicon to prevent literal incineration.</p>
       </div>
       <PapercutArtifact slot="artifact" client:load>
         <SmallFan client:load />
@@ -125,9 +132,9 @@ import LiquidCooler from '../components/LiquidCooler.jsx';
     </PaperCard>
 
     <!-- Archive_06: The Industrial Limit (Single Tower) -->
-    <PaperCard id="industrial" title="6. The Industrial Limit" era="Archive_06 // [2005-2015]" accentColor="#e74c3c">
+    <PaperCard id="industrial" titleKey="industrial_title" eraKey="industrial_era" title="6. The Industrial Limit" era="Archive_06 // [2005-2015]" accentColor="#e74c3c">
       <div class="space-y-6">
-        <p>The Frequency Wall hit. To gain power, we moved to parallelism and massive single-tower coolers. Dense fin stacks and vertical copper heatpipes became the icons of high-performance calculation.</p>
+        <p data-i18n="industrial_desc">The Frequency Wall hit. To gain power, we moved to parallelism and massive single-tower coolers. Dense fin stacks and vertical copper heatpipes became the icons of high-performance calculation.</p>
       </div>
       <PapercutArtifact slot="artifact" client:load>
         <SingleTower client:load />
@@ -135,9 +142,9 @@ import LiquidCooler from '../components/LiquidCooler.jsx';
     </PaperCard>
 
     <!-- Archive_07: The Liquid Era -->
-    <PaperCard id="liquid" title="7. The Liquid Era" era="Archive_07 // [2015-Present]" accentColor="#2980b9">
+    <PaperCard id="liquid" titleKey="liquid_title" eraKey="liquid_era" title="7. The Liquid Era" era="Archive_07 // [2015-Present]" accentColor="#2980b9">
       <div class="space-y-6">
-        <p>As TDP crossed 500W for AI and data center clusters, air reached its limit. We turned to <strong>Liquid Cooling</strong>—using a pump-driven closed loop to catch heat at the silicon and move it to a massive radiator to be dissipated as wastewater energy.</p>
+        <p data-i18n="liquid_desc">As TDP crossed 500W for AI and data center clusters, air reached its limit. We turned to <strong>Liquid Cooling</strong>—using a pump-driven closed loop to catch heat at the silicon and move it to a massive radiator to be dissipated as wastewater energy.</p>
       </div>
       <PapercutArtifact slot="artifact" client:load>
         <LiquidCooler client:load />
@@ -145,9 +152,9 @@ import LiquidCooler from '../components/LiquidCooler.jsx';
     </PaperCard>
 
     <!-- Archive_08: Photonic Rebirth -->
-    <PaperCard id="photonic" title="8. The Photonic Rebirth" era="Archive_08 // [Future]" accentColor="#2ecc71">
+    <PaperCard id="photonic" titleKey="photonic_title" eraKey="photonic_era" title="8. The Photonic Rebirth" era="Archive_08 // [Future]" accentColor="#2ecc71">
       <div class="space-y-6">
-        <p>The final pivot: replacing electrons with light. Photons carry data with zero thermal transport. The circuit board becomes a crystal waveguide. The "Thermal Ceiling" is finally shattered.</p>
+        <p data-i18n="photonic_desc">The final pivot: replacing electrons with light. Photons carry data with zero thermal transport. The circuit board becomes a crystal waveguide. The "Thermal Ceiling" is finally shattered.</p>
       </div>
       <PapercutArtifact slot="artifact" client:load>
         <div class="relative w-96 h-96 flex items-center justify-center">
@@ -171,17 +178,45 @@ import LiquidCooler from '../components/LiquidCooler.jsx';
 
     <footer class="min-h-[60vh] flex items-center justify-center p-12 bg-white/50 border-t border-black/5 snap-start">
       <div class="max-w-4xl text-center">
-        <h2 class="text-5xl md:text-7xl font-serif text-flat-midnight mb-10">The Final Pivot</h2>
-        <p class="text-xl md:text-3xl font-light italic opacity-60 mb-12 leading-relaxed">
+        <h2 data-i18n="footer_title" class="text-5xl md:text-7xl font-serif text-flat-midnight mb-10">The Final Pivot</h2>
+        <p data-i18n="footer_desc" class="text-xl md:text-3xl font-light italic opacity-60 mb-12 leading-relaxed">
           "The evolution of computing has reached its final electronic chapter. The Light Circuit is not just an improvement; it is a necessity for the survival of the digital age."
         </p>
-        <div class="text-xs md:text-sm font-mono tracking-[0.5em] text-flat-asbestos uppercase opacity-50">
+        <div data-i18n="footer_audit" class="text-xs md:text-sm font-mono tracking-[0.5em] text-flat-asbestos uppercase opacity-50">
           [END OF AUDIT] // [ERA 8 COMPLETE] // [SYSTEM STABLE]
         </div>
       </div>
     </footer>
   </MainScrollContainer>
 </Layout>
+
+<script>
+  let currentLang = 'en';
+  let translations = null;
+
+  const toggleBtn = document.getElementById('lang-toggle');
+
+  // Fetch translations from the public JSON file
+  fetch('./translations.json')
+    .then(res => res.json())
+    .then(data => {
+      translations = data;
+    })
+    .catch(err => console.error("Could not load translations", err));
+
+  toggleBtn?.addEventListener('click', () => {
+    if (!translations) return;
+    currentLang = currentLang === 'en' ? 'th' : 'en';
+    toggleBtn.textContent = translations[currentLang]['lang_toggle'];
+    
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const key = el.getAttribute('data-i18n');
+      if (key && translations[currentLang][key]) {
+        el.innerHTML = translations[currentLang][key];
+      }
+    });
+  });
+</script>
 
 <style>
   @keyframes reverse-spin {

@@ -5,15 +5,17 @@ interface Props {
   title: string;
   era: string;
   accentColor: string;
+  titleKey?: string;
+  eraKey?: string;
 }
-const { id, title, era, accentColor } = Astro.props;
+const { id, title, era, accentColor, titleKey, eraKey } = Astro.props;
 ---
 <section id={id} class="min-h-screen flex items-center justify-center p-8 md:p-16 snap-start">
   <div class={`relative bg-white border border-black/5 p-12 md:p-20 shadow-papercut max-w-3xl md:max-w-6xl w-full border-l-[12px]`} style={`border-left-color: ${accentColor}`}>
-    <div class="absolute -top-4 right-8 bg-white border border-black/5 px-6 py-2 shadow-papercut rotate-2 text-xs font-bold tracking-widest text-flat-asbestos uppercase">
+    <div data-i18n={eraKey} class="absolute -top-4 right-8 bg-white border border-black/5 px-6 py-2 shadow-papercut rotate-2 text-xs font-bold tracking-widest text-flat-asbestos uppercase">
       {era}
     </div>
-    <h2 class="text-4xl md:text-6xl font-serif mb-10 text-flat-midnight">{title}</h2>
+    <h2 data-i18n={titleKey} class="text-4xl md:text-6xl font-serif mb-10 text-flat-midnight">{title}</h2>
     <div class="flex flex-col md:flex-row gap-12 md:gap-20 items-center md:items-start">
       <div class="flex-1 text-lg md:text-2xl leading-relaxed font-light opacity-90">
         <slot />
