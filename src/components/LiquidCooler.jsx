@@ -80,7 +80,6 @@ export default function LiquidCooler() {
   const CENTER_X = WIDTH / 2;
   const LEFT_X = CENTER_X - 192;
   const RIGHT_X = CENTER_X + 192;
-  const TOP_Y = 40; // Kept for Task 3: Radiator positioning
 
   return (
     <div
@@ -178,6 +177,13 @@ export default function LiquidCooler() {
             />
           ))
         ))}
+      </div>
+
+      {/* 8. Industrial Branding & Status */}
+      <div className="absolute bottom-6 left-8 font-mono text-[7px] text-flat-midnight opacity-40 uppercase tracking-[0.5em] flex flex-col gap-1">
+        <span>System_Type:</span>
+        <span>SYMMETRICAL_INDUSTRIAL_LOOP_v08</span>
+        <span>Status: OPTIMIZED</span>
       </div>
     </div>
   );
