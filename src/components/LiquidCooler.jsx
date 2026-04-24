@@ -41,6 +41,9 @@ const LeftPillar = ({ leftX }) => (
         />
       </div>
     </div>
+    <div className="absolute -top-4 left-1/2 -translate-x-1/2 text-[6px] font-mono text-flat-asbestos uppercase tracking-[0.4em] whitespace-nowrap">
+      Source_Reservoir
+    </div>
   </div>
 );
 
@@ -109,14 +112,14 @@ export default function LiquidCooler() {
       </div>
 
       {/* 5. Precision Fittings (Couplings) */}
-      <Coupling x={LEFT_X} y={240} />   {/* Tank Out */}
-      <Coupling x={LEFT_X} y={260} />   {/* Pump In */}
+      <Coupling x={LEFT_X} y={240} rotate={90} />   {/* Tank Out */}
+      <Coupling x={LEFT_X} y={260} rotate={90} />   {/* Pump In */}
       <Coupling x={LEFT_X + 40} y={300} />  {/* Pump Out */}
       <Coupling x={CENTER_X - 64} y={300} /> {/* CPU In */}
-      <Coupling x={CENTER_X} y={220} />      {/* CPU Out */}
-      <Coupling x={CENTER_X} y={68} />       {/* Rad In */}
-      <Coupling x={RIGHT_X} y={68} />        {/* Rad Out */}
-      <Coupling x={RIGHT_X} y={100} />       {/* Manifold In */}
+      <Coupling x={CENTER_X} y={220} rotate={90} />      {/* CPU Out */}
+      <Coupling x={CENTER_X} y={68} rotate={90} />       {/* Rad In */}
+      <Coupling x={RIGHT_X} y={68} rotate={90} />        {/* Rad Out */}
+      <Coupling x={RIGHT_X} y={100} rotate={90} />       {/* Manifold In */}
       <Coupling x={RIGHT_X - 40} y={120} />  {/* Manifold Out */}
       <Coupling x={LEFT_X + 40} y={120} />   {/* Tank Return */}
 
@@ -130,6 +133,9 @@ export default function LiquidCooler() {
 
         {/* Heat: CPU -> Rad */}
         <path d={`M ${CENTER_X} 220 L ${CENTER_X} 68`} fill="none" stroke="#f43f5e" strokeWidth="8" opacity="0.3" />
+
+        {/* Radiator Internal Flow */}
+        <path d={`M ${CENTER_X} 68 L ${CENTER_X} 44 L ${RIGHT_X} 44 L ${RIGHT_X} 68`} fill="none" stroke="#fbbf24" strokeWidth="8" opacity="0.3" />
 
         {/* Cooling: Rad -> Manifold */}
         <path d={`M ${RIGHT_X} 68 L ${RIGHT_X} 100`} fill="none" stroke="#fbbf24" strokeWidth="8" opacity="0.3" />
@@ -147,9 +153,11 @@ export default function LiquidCooler() {
           { x: [LEFT_X + 40, CENTER_X - 64], y: [300, 300], color: '#38bdf8', duration: 1.5 },
           // 3. CPU -> Radiator (Hot)
           { x: [CENTER_X, CENTER_X], y: [220, 68], color: '#f43f5e', duration: 1.2 },
-          // 4. Radiator -> Manifold (Cooled)
+          // 4. Radiator Internal Flow
+          { x: [CENTER_X, CENTER_X, RIGHT_X, RIGHT_X], y: [68, 44, 44, 68], color: '#fbbf24', duration: 1.5 },
+          // 5. Radiator -> Manifold (Cooled)
           { x: [RIGHT_X, RIGHT_X], y: [68, 100], color: '#fbbf24', duration: 0.8 },
-          // 5. Manifold -> Tank (Return)
+          // 6. Manifold -> Tank (Return)
           { x: [RIGHT_X - 40, LEFT_X + 40], y: [120, 120], color: '#fbbf24', duration: 2 }
         ].map((segment, segIdx) => (
           [...Array(3)].map((_, i) => (
