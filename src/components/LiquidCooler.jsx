@@ -138,6 +138,45 @@ export default function LiquidCooler() {
         {/* Return: Manifold -> Tank */}
         <path d={`M ${RIGHT_X - 40} 120 L ${LEFT_X + 40} 120`} fill="none" stroke="#fbbf24" strokeWidth="8" opacity="0.3" />
       </svg>
+
+      {/* 7. Dynamic Thermal Particles */}
+      <div className="absolute inset-0 pointer-events-none z-10">
+        {/* Cold Flow (Pump -> CPU) */}
+        <motion.div
+          animate={{ 
+            x: [LEFT_X + 40, CENTER_X - 64], 
+            y: [300, 300],
+            opacity: [0, 1, 0] 
+          }}
+          transition={{ repeat: Infinity, duration: 1.5, ease: "linear" }}
+          className="absolute bg-[#38bdf8] rounded-full blur-[1px]"
+          style={{ width: 12, height: 12, left: -6, top: -6 }}
+        />
+        
+        {/* Hot Flow (CPU -> Radiator) */}
+        <motion.div
+          animate={{ 
+            x: [CENTER_X, CENTER_X], 
+            y: [220, 68],
+            opacity: [0, 1, 0] 
+          }}
+          transition={{ repeat: Infinity, duration: 1.2, ease: "linear" }}
+          className="absolute bg-[#f43f5e] rounded-full blur-[1px]"
+          style={{ width: 12, height: 12, left: -6, top: -6 }}
+        />
+
+        {/* Return Flow (Manifold -> Tank) */}
+        <motion.div
+          animate={{ 
+            x: [RIGHT_X - 40, LEFT_X + 40], 
+            y: [120, 120],
+            opacity: [0, 1, 0] 
+          }}
+          transition={{ repeat: Infinity, duration: 2, ease: "linear" }}
+          className="absolute bg-[#fbbf24] rounded-full blur-[1px]"
+          style={{ width: 12, height: 12, left: -6, top: -6 }}
+        />
+      </div>
     </div>
   );
 }
