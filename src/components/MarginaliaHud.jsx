@@ -2,12 +2,12 @@ import { motion, useScroll, useMotionValueEvent } from "framer-motion";
 import { useState, useRef } from "react";
 
 const LOGS = [
-  { threshold: 0.13, message: "ANALOG_FOUNDATIONS: PHYSICAL_LOGIC_OBSERVED" },
-  { threshold: 0.26, message: "SCALING_LIMIT: DENNARD_SCALING_BREAKDOWN" },
-  { threshold: 0.39, message: "DARK_SILICON: POWER_DENSITY_STALL" },
-  { threshold: 0.52, message: "LIQUID_ERA: TDP_EXCEEDS_AIR_CAPACITY" },
-  { threshold: 0.65, message: "ATOMIC_LIMIT: QUANTUM_TUNNELING_DETECTED" },
-  { threshold: 0.78, message: "PHOTONIC_PIVOT: ZERO_THERMAL_TRANSPORT" },
+  { threshold: 0.13, message: "ANALOG_DISSIPATION: MACRO_THERMAL_TRANSPORT_NOMINAL" },
+  { threshold: 0.26, message: "SCALING_LIMIT: DENNARD_BREAKDOWN // HEAT_FLUX_DENSITY_CRITICAL" },
+  { threshold: 0.39, message: "DARK_SILICON: THERMAL_CAPACITANCE_STALL // CORE_SHUTDOWN" },
+  { threshold: 0.52, message: "LIQUID_ERA: NEWTON_COOLING_VIOLATION // TDP_1000W_DETECTION" },
+  { threshold: 0.65, message: "ATOMIC_LIMIT: QUANTUM_TUNNELING_EVENT // JUNCTION_TEMP_STALL" },
+  { threshold: 0.78, message: "PHOTONIC_PIVOT: ZERO_THERMAL_CARRIERS // LIGHT_CIRCUIT_STABLE" },
 ];
 
 export default function MarginaliaHud({ containerRef }) {

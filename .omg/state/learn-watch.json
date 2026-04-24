@@ -1,0 +1,12 @@
+{
+  "last_session_id": "ea77816f-0f4e-4194-b820-177aa7654259",
+  "last_event_key": "ea77816f-0f4e-4194-b820-177aa7654259:transcript:ea705bac91c8f08425a6fa4627bcd11d20cac2f28ee677031bdf5d2d7d9db0bf",
+  "last_prompted_session_id": "ea77816f-0f4e-4194-b820-177aa7654259",
+  "last_reason": "short-session",
+  "last_prompted_at": "2026-04-23T10:38:54.311Z",
+  "last_user_message_count": 0,
+  "last_actionable_message_count": 0,
+  "deep_interview_lock_active": false,
+  "deep_interview_lock_source": "/home/zenithth/git/thermal_ceiling/.omg/state/deep-interview.json",
+  "updated_at": "2026-04-23T21:33:43.038Z"
+}
