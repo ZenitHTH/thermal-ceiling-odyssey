@@ -120,6 +120,24 @@ export default function LiquidCooler() {
       <Coupling x={RIGHT_X} y={100} />       {/* Manifold In */}
       <Coupling x={RIGHT_X - 40} y={120} />  {/* Manifold Out */}
       <Coupling x={LEFT_X + 40} y={120} />   {/* Tank Return */}
+
+      {/* 6. Hardline Industrial Loop (SVG) */}
+      <svg className="absolute inset-0 w-full h-full pointer-events-none z-10" viewBox={`0 0 ${WIDTH} ${HEIGHT}`}>
+        {/* Supply: Tank -> Pump */}
+        <path d={`M ${LEFT_X} 240 L ${LEFT_X} 260`} fill="none" stroke="#2980b9" strokeWidth="8" opacity="0.3" />
+
+        {/* Pressure: Pump -> CPU */}
+        <path d={`M ${LEFT_X + 40} 300 L ${CENTER_X - 64} 300`} fill="none" stroke="#2980b9" strokeWidth="8" opacity="0.3" />
+
+        {/* Heat: CPU -> Rad */}
+        <path d={`M ${CENTER_X} 220 L ${CENTER_X} 68`} fill="none" stroke="#e74c3c" strokeWidth="8" opacity="0.3" />
+
+        {/* Cooling: Rad -> Manifold */}
+        <path d={`M ${RIGHT_X} 68 L ${RIGHT_X} 100`} fill="none" stroke="#e67e22" strokeWidth="8" opacity="0.3" />
+
+        {/* Return: Manifold -> Tank */}
+        <path d={`M ${RIGHT_X - 40} 120 L ${LEFT_X + 40} 120`} fill="none" stroke="#f39c12" strokeWidth="8" opacity="0.3" />
+      </svg>
     </div>
   );
 }
