@@ -3,6 +3,18 @@ import { motion } from 'framer-motion';
 import { PaperLayer } from './PapercutArtifact';
 
 // Sub-components for better modularity
+function Coupling({ x, y, rotate = 0 }) {
+  return (
+    <div
+      className="absolute z-30 flex items-center justify-center"
+      style={{ left: x - 16, top: y - 8, width: 32, height: 16, transform: `rotate(${rotate}deg)` }}
+    >
+      <div className="w-full h-full bg-flat-asbestos rounded-sm shadow-md border border-black/10" />
+      <div className="absolute w-full h-0.5 bg-white/10 top-1" />
+    </div>
+  );
+}
+
 const LeftPillar = ({ leftX }) => (
   <div className="absolute z-20" style={{ left: leftX - 40, top: 100, width: 80, height: 240 }}>
     {/* Main Reservoir (Top) */}
@@ -86,6 +98,28 @@ export default function LiquidCooler() {
 
       {/* 3. Right Pillar: Return Column (Manifold) */}
       <RightPillar rightX={RIGHT_X} />
+
+      {/* 4. Header: Dissipator Radiator */}
+      <div className="absolute z-20" style={{ left: 40, top: 20, width: 496, height: 48 }}>
+        <PaperLayer color="#2c3e50" offset={8} className="rounded-md shadow-2xl" />
+        <div className="absolute inset-2 flex justify-around px-8">
+          {[...Array(40)].map((_, i) => (
+            <div key={i} className="h-full bg-black/40 rounded-full" style={{ width: 4 }} />
+          ))}
+        </div>
+      </div>
+
+      {/* 5. Precision Fittings (Couplings) */}
+      <Coupling x={LEFT_X} y={240} />   {/* Tank Out */}
+      <Coupling x={LEFT_X} y={260} />   {/* Pump In */}
+      <Coupling x={LEFT_X + 40} y={300} />  {/* Pump Out */}
+      <Coupling x={CENTER_X - 64} y={300} /> {/* CPU In */}
+      <Coupling x={CENTER_X} y={220} />      {/* CPU Out */}
+      <Coupling x={CENTER_X} y={68} />       {/* Rad In */}
+      <Coupling x={RIGHT_X} y={68} />        {/* Rad Out */}
+      <Coupling x={RIGHT_X} y={100} />       {/* Manifold In */}
+      <Coupling x={RIGHT_X - 40} y={120} />  {/* Manifold Out */}
+      <Coupling x={LEFT_X + 40} y={120} />   {/* Tank Return */}
     </div>
   );
 }
