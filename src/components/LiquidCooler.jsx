@@ -1,7 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { PaperLayer } from './PapercutArtifact';
-import { HeatWaves } from './PaperAnimations';
 
 function Coupling({ x, y, rotate = 0 }) {
   return (
@@ -24,7 +23,10 @@ export default function LiquidCooler() {
   const TOP_Y = 40;
 
   return (
-    <div className="relative w-[576px] h-[384px] scale-90 md:scale-100 group">
+    <div
+      className="relative scale-90 md:scale-100 group"
+      style={{ width: WIDTH, height: HEIGHT }}
+    >
       {/* 0. PC Chassis Frame */}
       <div className="absolute inset-0 border-4 border-flat-midnight/20 bg-flat-midnight/5 rounded-[2rem] shadow-inner z-0" />
       
